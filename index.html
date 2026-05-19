@@ -15,7 +15,7 @@
     overflow-x: hidden;
   }
 
-  /* Stars background */
+  /* Stars */
   body::before {
     content: '';
     position: fixed;
@@ -30,144 +30,126 @@
       radial-gradient(1px 1px at 80% 15%, #fff 0%, transparent 100%),
       radial-gradient(1px 1px at 60% 50%, #fff 0%, transparent 100%),
       radial-gradient(2px 2px at 45% 75%, rgba(255,255,200,0.8) 0%, transparent 100%),
-      radial-gradient(2px 2px at 15% 45%, rgba(255,255,200,0.8) 0%, transparent 100%);
+      radial-gradient(2px 2px at 15% 45%, rgba(255,255,200,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 65%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 55%, #fff 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 88%, rgba(255,255,200,0.6) 0%, transparent 100%);
     pointer-events: none;
     z-index: 0;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    0%   { opacity: 0.7; }
+    100% { opacity: 1; }
   }
 
+  /* ===================== SCREENS ===================== */
+  .screen { display: none; position: relative; z-index: 1; }
+  .screen.active { display: block; }
+
+  /* ===================== INTRO ===================== */
+  #introScreen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  #introScreen.active { display: flex; }
+
+  .intro-title {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .intro-title h1 {
+    font-size: 2rem;
+    color: #ffd700;
+    text-shadow: 0 0 28px rgba(255,215,0,0.6);
+    letter-spacing: 2px;
+  }
+  .intro-title p {
+    color: #c8b89a;
+    margin-top: 6px;
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+
+  .map-wrap {
+    width: 100%;
+    max-width: 760px;
+    border-radius: 14px;
+    box-shadow: 0 0 60px rgba(255,215,0,0.3), 0 0 120px rgba(0,0,0,0.9);
+    overflow: hidden;
+    animation: mapFloat 3s ease-in-out infinite alternate;
+  }
+  @keyframes mapFloat {
+    0%   { transform: translateY(0px); }
+    100% { transform: translateY(-8px); }
+  }
+  .map-wrap svg { width: 100%; height: auto; display: block; }
+
+  .start-btn {
+    margin-top: 22px;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border: none;
+    border-radius: 14px;
+    padding: 16px 48px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #1a0a2e;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 24px rgba(255,215,0,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse-btn 2s ease-in-out infinite;
+  }
+  .start-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 32px rgba(255,215,0,0.55);
+  }
+  @keyframes pulse-btn {
+    0%,100% { box-shadow: 0 6px 24px rgba(255,215,0,0.4); }
+    50%      { box-shadow: 0 6px 36px rgba(255,215,0,0.7); }
+  }
+
+  /* ===================== GAME ===================== */
+  #gameScreen { min-height: 100vh; }
+
   .game-container {
-    position: relative;
-    z-index: 1;
     max-width: 700px;
     margin: 0 auto;
     padding: 20px;
   }
 
-  /* HEADER */
   .header {
     text-align: center;
-    padding: 24px 0 16px;
+    padding: 18px 0 12px;
   }
   .header h1 {
-    font-size: 2rem;
+    font-size: 1.7rem;
     color: #ffd700;
     text-shadow: 0 0 20px rgba(255,215,0,0.5);
     letter-spacing: 1px;
+    cursor: pointer;
   }
-  .header p {
-    color: #c8b89a;
-    margin-top: 6px;
-    font-size: 0.95rem;
-  }
+  .header p { color: #c8b89a; margin-top: 4px; font-size: 0.88rem; }
 
-  /* MAP / WORLD */
+  /* Mini parchment map tracker */
   .world-map {
-    background: linear-gradient(135deg, #0d3b6e, #1a5c3e);
-    border: 3px solid #ffd700;
-    border-radius: 16px;
-    padding: 18px;
-    margin: 16px 0;
-    position: relative;
+    border-radius: 14px;
+    margin: 12px 0;
     overflow: hidden;
-    min-height: 130px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
   }
-  .world-map::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80px 40px at 15% 50%, rgba(34,139,34,0.3) 0%, transparent 100%),
-      radial-gradient(ellipse 120px 50px at 50% 60%, rgba(34,139,34,0.25) 0%, transparent 100%),
-      radial-gradient(ellipse 90px 45px at 80% 40%, rgba(34,139,34,0.3) 0%, transparent 100%),
-      radial-gradient(ellipse 60px 30px at 35% 30%, rgba(34,139,34,0.2) 0%, transparent 100%);
-    border-radius: 13px;
-  }
-  .map-title {
-    font-size: 0.75rem;
-    color: #ffd700;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-    position: relative;
-  }
-  .path-row {
-    display: flex;
-    align-items: center;
-    gap: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding: 8px 0;
-    position: relative;
-  }
-  .stop {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 80px;
-    position: relative;
-  }
-  .stop-dot {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 2.5px solid;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    transition: all 0.4s;
-  }
-  .stop-dot.visited {
-    background: #ffd700;
-    border-color: #ffd700;
-    box-shadow: 0 0 12px rgba(255,215,0,0.7);
-  }
-  .stop-dot.current {
-    background: #ff6b35;
-    border-color: #ff6b35;
-    box-shadow: 0 0 18px rgba(255,107,53,0.8);
-    animation: pulse 1.2s infinite;
-  }
-  .stop-dot.locked {
-    background: rgba(255,255,255,0.1);
-    border-color: rgba(255,255,255,0.3);
-  }
-  .stop-dot.treasure {
-    background: linear-gradient(135deg, #ffd700, #ff8c00);
-    border-color: #ffd700;
-    font-size: 1.4rem;
-  }
-  @keyframes pulse {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-  }
-  .stop-label {
-    font-size: 0.6rem;
-    color: #c8b89a;
-    margin-top: 4px;
-    text-align: center;
-    max-width: 72px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .path-line {
-    flex: 1;
-    height: 3px;
-    background: rgba(255,215,0,0.3);
-    min-width: 10px;
-    position: relative;
-    top: -10px;
-  }
-  .path-line.done {
-    background: rgba(255,215,0,0.8);
-  }
+  .world-map svg { width: 100%; height: auto; display: block; }
 
-  /* PROGRESS */
+  /* Progress */
   .progress-bar-wrap {
     background: rgba(255,255,255,0.1);
     border-radius: 8px;
-    height: 10px;
+    height: 8px;
     margin: 4px 0 12px;
     overflow: hidden;
   }
@@ -175,10 +157,10 @@
     height: 100%;
     background: linear-gradient(90deg, #ffd700, #ff8c00);
     border-radius: 8px;
-    transition: width 0.5s ease;
+    transition: width 0.6s ease;
   }
 
-  /* STATS */
+  /* Stats */
   .stats {
     display: flex;
     gap: 10px;
@@ -192,25 +174,16 @@
     padding: 10px;
     text-align: center;
   }
-  .stat-val {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #ffd700;
-  }
-  .stat-lbl {
-    font-size: 0.65rem;
-    color: #c8b89a;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
+  .stat-val { font-size: 1.4rem; font-weight: bold; color: #ffd700; }
+  .stat-lbl { font-size: 0.62rem; color: #c8b89a; text-transform: uppercase; letter-spacing: 1px; }
 
-  /* CARD */
+  /* Card */
   .card {
     background: rgba(255,255,255,0.06);
     border: 2px solid rgba(255,215,0,0.4);
     border-radius: 16px;
-    padding: 22px;
-    margin-bottom: 14px;
+    padding: 20px;
+    margin-bottom: 12px;
     transition: border-color 0.3s;
   }
   .card.highlight { border-color: #ffd700; }
@@ -226,30 +199,23 @@
     font-size: 0.78rem;
     color: #ff9f75;
     margin-bottom: 12px;
-    letter-spacing: 0.5px;
   }
-
   .clue-label {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 2px;
     color: #ffd700;
     margin-bottom: 8px;
   }
   .clue-text {
-    font-size: 1.05rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.65;
     color: #f0e6c8;
     font-style: italic;
   }
 
-  /* OPTIONS */
-  .options-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-top: 16px;
-  }
+  /* Options */
+  .options-grid { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
   .opt-btn {
     background: rgba(255,255,255,0.05);
     border: 1.5px solid rgba(255,255,255,0.2);
@@ -259,43 +225,40 @@
     font-size: 0.92rem;
     cursor: pointer;
     text-align: left;
-    transition: all 0.25s;
+    transition: all 0.22s;
     font-family: 'Georgia', serif;
     line-height: 1.4;
   }
   .opt-btn:hover { background: rgba(255,215,0,0.1); border-color: rgba(255,215,0,0.5); transform: translateX(4px); }
   .opt-btn.correct { background: rgba(34,197,94,0.2); border-color: #22c55e; color: #86efac; }
-  .opt-btn.wrong { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #fca5a5; }
+  .opt-btn.wrong   { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #fca5a5; }
 
-  /* FEEDBACK */
+  /* Feedback */
   .feedback {
     border-radius: 12px;
     padding: 14px;
-    margin-top: 14px;
-    font-size: 0.93rem;
+    margin-top: 12px;
+    font-size: 0.92rem;
     line-height: 1.5;
     display: none;
   }
   .feedback.correct { background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #86efac; }
-  .feedback.wrong { background: rgba(239,68,68,0.1); border: 1px solid #ef4444; color: #fca5a5; }
+  .feedback.wrong   { background: rgba(239,68,68,0.1);  border: 1px solid #ef4444; color: #fca5a5; }
 
-  /* DICE */
+  /* Dice */
   .dice-section {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-top: 14px;
+    margin-top: 12px;
     flex-wrap: wrap;
   }
   .dice {
-    width: 60px;
-    height: 60px;
+    width: 58px; height: 58px;
     background: linear-gradient(135deg, #fff9e6, #ffd700);
     border-radius: 12px;
     border: 2.5px solid #b8860b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     font-size: 2rem;
     cursor: pointer;
     transition: transform 0.15s;
@@ -306,19 +269,17 @@
   .dice:hover { transform: scale(1.08); }
   .dice.rolling { animation: roll 0.5s ease; }
   @keyframes roll {
-    0% { transform: rotate(0deg) scale(1); }
-    25% { transform: rotate(90deg) scale(1.15); }
-    50% { transform: rotate(180deg) scale(1); }
-    75% { transform: rotate(270deg) scale(1.15); }
+    0%   { transform: rotate(0deg)   scale(1); }
+    25%  { transform: rotate(90deg)  scale(1.15); }
+    50%  { transform: rotate(180deg) scale(1); }
+    75%  { transform: rotate(270deg) scale(1.15); }
     100% { transform: rotate(360deg) scale(1); }
   }
-  .dice-info {
-    flex: 1;
-  }
+  .dice-info { flex: 1; }
   .dice-info p { font-size: 0.88rem; color: #c8b89a; line-height: 1.5; }
   .dice-info strong { color: #ffd700; }
 
-  /* NEXT BTN */
+  /* Next btn */
   .next-btn {
     display: none;
     width: 100%;
@@ -337,40 +298,43 @@
   }
   .next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,215,0,0.4); }
 
-  /* TREASURE SCREEN */
-  .treasure-screen {
-    display: none;
-    text-align: center;
+  /* ===================== TREASURE SCREEN ===================== */
+  #treasureScreen { min-height: 100vh; display: none; }
+  #treasureScreen.active { display: block; }
+
+  .treasure-inner {
+    max-width: 640px;
+    margin: 0 auto;
     padding: 30px 20px;
+    text-align: center;
   }
-  .treasure-screen.show { display: block; }
-  .trophy { font-size: 5rem; animation: bounce 1s infinite alternate; }
+  .trophy { font-size: 5rem; animation: bounce 1s infinite alternate; display: block; }
   @keyframes bounce {
     from { transform: translateY(0); }
-    to { transform: translateY(-14px); }
+    to   { transform: translateY(-14px); }
   }
   .treasure-title {
     font-size: 1.8rem;
     color: #ffd700;
-    margin: 16px 0 10px;
+    margin: 14px 0 8px;
     text-shadow: 0 0 20px rgba(255,215,0,0.6);
   }
   .treasure-msg {
-    font-size: 1rem;
+    font-size: 0.98rem;
     color: #f0e6c8;
     line-height: 1.7;
     max-width: 480px;
-    margin: 0 auto 20px;
+    margin: 0 auto 18px;
   }
   .treasure-idea {
-    background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,140,0,0.15));
+    background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,140,0,0.12));
     border: 2px solid #ffd700;
     border-radius: 16px;
     padding: 20px;
-    margin: 20px auto;
-    max-width: 500px;
-    font-size: 1.1rem;
-    line-height: 1.6;
+    margin: 16px auto;
+    max-width: 520px;
+    font-size: 1.05rem;
+    line-height: 1.65;
     color: #ffd700;
     font-style: italic;
   }
@@ -389,42 +353,305 @@
   }
   .restart-btn:hover { transform: scale(1.05); }
 
-  /* CONFETTI particles */
+  /* Confetti */
   .confetti-piece {
     position: fixed;
-    width: 10px;
-    height: 10px;
+    width: 10px; height: 10px;
     border-radius: 2px;
     animation: confetti-fall linear forwards;
     pointer-events: none;
     z-index: 999;
   }
   @keyframes confetti-fall {
-    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+    100% { transform: translateY(100vh)  rotate(720deg); opacity: 0; }
   }
-
-  .main-game { display: block; }
 </style>
 </head>
 <body>
-<div class="game-container">
 
-  <div class="header">
+<!-- ============================================================ -->
+<!--  INTRO SCREEN                                                -->
+<!-- ============================================================ -->
+<div id="introScreen" class="screen active">
+  <div class="intro-title">
     <h1>🗺️ La Búsqueda del Tesoro</h1>
-    <p>de la Creatividad e Innovación</p>
+    <p>de la Creatividad e Innovación · Harvard Deusto / ESADE</p>
   </div>
 
-  <!-- MAIN GAME -->
-  <div class="main-game" id="mainGame">
+  <!-- PARCHMENT MAP SVG -->
+  <div class="map-wrap">
+    <svg viewBox="0 0 780 520" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="parch" cx="50%" cy="45%" r="65%">
+          <stop offset="0%"   stop-color="#f5dfa0"/>
+          <stop offset="55%"  stop-color="#e8c97a"/>
+          <stop offset="100%" stop-color="#c8963e"/>
+        </radialGradient>
+        <radialGradient id="burn" cx="50%" cy="50%" r="70%">
+          <stop offset="60%"  stop-color="transparent"/>
+          <stop offset="100%" stop-color="rgba(80,30,0,0.55)"/>
+        </radialGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#3a8fc7" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#1a4a7a" stop-opacity="0.55"/>
+        </linearGradient>
+        <filter id="glow2">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="softglow2">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <marker id="dot2" markerWidth="6" markerHeight="6" refX="3" refY="3">
+          <circle cx="3" cy="3" r="2" fill="#7b4a1a" opacity="0.7"/>
+        </marker>
+      </defs>
 
-    <!-- World Map -->
-    <div class="world-map">
-      <div class="map-title">🌍 Mapa del Mundo</div>
-      <div class="path-row" id="pathRow"></div>
+      <!-- Parchment -->
+      <rect width="780" height="520" rx="14" fill="url(#parch)"/>
+      <rect width="780" height="520" rx="14" fill="none" stroke="#a0621a" stroke-width="10" opacity="0.4"/>
+      <rect x="5"  y="5"  width="770" height="510" rx="11" fill="none" stroke="#7b4a1a" stroke-width="2.5" opacity="0.5"/>
+      <rect x="12" y="12" width="756" height="496" rx="9"  fill="none" stroke="#7b4a1a" stroke-width="1"   opacity="0.3" stroke-dasharray="6,4"/>
+      <rect width="780" height="520" rx="14" fill="url(#burn)"/>
+
+      <!-- Sea areas -->
+      <ellipse cx="260" cy="285" rx="155" ry="100" fill="url(#sea)" opacity="0.6"/>
+      <ellipse cx="650" cy="200" rx="90"  ry="70"  fill="url(#sea)" opacity="0.45"/>
+      <ellipse cx="400" cy="340" rx="80"  ry="30"  fill="url(#sea)" opacity="0.5"/>
+
+      <!-- Waves -->
+      <g stroke="#2a6fa8" stroke-width="1" fill="none" opacity="0.5">
+        <path d="M140,240 Q155,233 170,240 Q185,247 200,240"/>
+        <path d="M150,255 Q165,248 180,255 Q195,262 210,255"/>
+        <path d="M135,270 Q150,263 165,270 Q180,277 195,270"/>
+        <path d="M155,285 Q170,278 185,285 Q200,292 215,285"/>
+        <path d="M140,300 Q155,293 170,300 Q185,307 200,300"/>
+        <path d="M160,320 Q175,313 190,320 Q205,327 220,320"/>
+        <path d="M145,335 Q160,328 175,335 Q190,342 205,335"/>
+        <path d="M610,170 Q622,163 634,170 Q646,177 658,170"/>
+        <path d="M605,185 Q617,178 629,185 Q641,192 653,185"/>
+        <path d="M615,200 Q627,193 639,200 Q651,207 663,200"/>
+        <path d="M608,215 Q620,208 632,215 Q644,222 656,215"/>
+        <path d="M340,335 Q355,329 370,335 Q385,341 400,335"/>
+        <path d="M350,348 Q365,342 380,348 Q395,354 410,348"/>
+      </g>
+
+      <!-- North America -->
+      <path d="M60,80 Q80,60 120,65 Q160,55 190,75 Q210,90 215,120 Q220,150 205,175 Q195,195 180,210 Q165,230 150,245 Q135,255 118,250 Q100,245 88,230 Q72,210 65,185 Q55,160 55,135 Q52,105 60,80Z" fill="#8faa6a" stroke="#5a7a3a" stroke-width="1.5" opacity="0.85"/>
+      <path d="M90,110 Q115,100 140,108" stroke="#5a7a3a" stroke-width="0.8" fill="none" opacity="0.5"/>
+      <path d="M85,140 Q110,130 140,138" stroke="#5a7a3a" stroke-width="0.8" fill="none" opacity="0.5"/>
+      <path d="M88,170 Q108,162 130,168" stroke="#5a7a3a" stroke-width="0.8" fill="none" opacity="0.5"/>
+
+      <!-- South America -->
+      <path d="M130,310 Q155,295 175,305 Q195,315 200,345 Q205,375 195,400 Q185,425 165,440 Q148,450 132,440 Q115,428 108,405 Q100,378 105,352 Q110,328 130,310Z" fill="#8faa6a" stroke="#5a7a3a" stroke-width="1.5" opacity="0.85"/>
+
+      <!-- Europe -->
+      <path d="M330,70 Q355,58 385,62 Q410,66 425,85 Q438,102 435,125 Q430,145 415,158 Q400,170 380,172 Q360,173 345,162 Q328,150 322,130 Q315,108 320,90 Q323,78 330,70Z" fill="#9ab870" stroke="#5a7a3a" stroke-width="1.5" opacity="0.85"/>
+      <path d="M330,155 Q340,165 345,180 Q340,195 328,192 Q316,188 315,175 Q316,162 330,155Z" fill="#9ab870" stroke="#5a7a3a" stroke-width="1" opacity="0.85"/>
+      <path d="M365,58 Q372,42 385,38 Q396,44 392,62 Q381,64 365,58Z" fill="#9ab870" stroke="#5a7a3a" stroke-width="1" opacity="0.8"/>
+
+      <!-- Africa -->
+      <path d="M328,230 Q355,215 378,220 Q400,228 408,255 Q415,285 410,315 Q405,345 390,368 Q375,390 355,400 Q335,408 318,396 Q300,382 295,355 Q288,325 293,295 Q298,265 310,248 Q318,235 328,230Z" fill="#a0b87a" stroke="#5a7a3a" stroke-width="1.5" opacity="0.8"/>
+
+      <!-- Asia -->
+      <path d="M430,55 Q470,42 520,48 Q570,54 610,70 Q645,85 660,115 Q672,140 665,170 Q655,200 635,215 Q610,230 580,228 Q550,225 525,212 Q500,200 478,182 Q455,162 443,138 Q430,112 428,88 Q427,68 430,55Z" fill="#8faa6a" stroke="#5a7a3a" stroke-width="1.5" opacity="0.85"/>
+      <!-- Japan -->
+      <path d="M665,105 Q680,98 692,105 Q700,115 695,128 Q685,138 674,132 Q663,122 665,105Z" fill="#9ab870" stroke="#5a7a3a" stroke-width="1" opacity="0.85"/>
+
+      <!-- Australia -->
+      <path d="M590,330 Q620,318 645,325 Q668,334 672,360 Q675,385 658,400 Q640,412 618,408 Q596,402 584,385 Q574,366 578,348 Q583,335 590,330Z" fill="#9ab870" stroke="#5a7a3a" stroke-width="1.2" opacity="0.75"/>
+
+      <!-- Dotted paths -->
+      <path d="M378,75 Q430,50 545,85 Q605,102 660,112" fill="none" stroke="#7b4a1a" stroke-width="2.5" stroke-dasharray="6,5" opacity="0.85"/>
+      <path d="M683,112 Q720,130 740,160 Q755,185 740,210 Q720,235 690,250 Q650,265 600,270 Q540,272 480,265 Q420,258 360,255 Q300,252 240,255 Q200,257 175,260" fill="none" stroke="#7b4a1a" stroke-width="2.5" stroke-dasharray="6,5" opacity="0.85"/>
+      <path d="M175,255 Q195,270 215,285 Q240,305 265,315 Q290,322 310,325 Q320,325 330,318" fill="none" stroke="#7b4a1a" stroke-width="2.5" stroke-dasharray="6,5" opacity="0.85"/>
+      <path d="M338,185 Q355,195 362,212 Q368,228 368,245" fill="none" stroke="#7b4a1a" stroke-width="2.5" stroke-dasharray="6,5" opacity="0.85"/>
+      <path d="M375,262 Q390,280 400,300 Q405,318 402,335" fill="none" stroke="#c8282a" stroke-width="2.8" stroke-dasharray="5,4" opacity="0.9"/>
+
+      <!-- STOP 1: Sweden -->
+      <g filter="url(#glow2)">
+        <circle cx="378" cy="60" r="16" fill="#1a3a6e" stroke="#ffd700" stroke-width="2.5"/>
+        <rect x="364" y="57" width="28" height="6" rx="1" fill="#ffd700"/>
+        <rect x="375" y="46" width="6" height="28" rx="1" fill="#ffd700"/>
+        <text x="378" y="89" text-anchor="middle" font-size="9" fill="#4a2800" font-family="Georgia" font-weight="bold">SUECIA</text>
+        <text x="378" y="99" text-anchor="middle" font-size="7.5" fill="#7b4a1a" font-family="Georgia">① Inicio</text>
+      </g>
+
+      <!-- STOP 2: Japan -->
+      <g filter="url(#glow2)">
+        <circle cx="683" cy="112" r="16" fill="#fff" stroke="#c8282a" stroke-width="2.5"/>
+        <circle cx="683" cy="112" r="7" fill="#c8282a"/>
+        <g stroke="#c8282a" stroke-width="1.2">
+          <line x1="683" y1="97" x2="683" y2="92"/><line x1="683" y1="127" x2="683" y2="132"/>
+          <line x1="668" y1="112" x2="663" y2="112"/><line x1="698" y1="112" x2="703" y2="112"/>
+          <line x1="672" y1="101" x2="669" y2="98"/><line x1="694" y1="123" x2="697" y2="126"/>
+          <line x1="694" y1="101" x2="697" y2="98"/><line x1="672" y1="123" x2="669" y2="126"/>
+        </g>
+        <text x="683" y="141" text-anchor="middle" font-size="9" fill="#4a2800" font-family="Georgia" font-weight="bold">JAPÓN</text>
+        <text x="683" y="151" text-anchor="middle" font-size="7.5" fill="#7b4a1a" font-family="Georgia">② Sony 🎵</text>
+      </g>
+
+      <!-- STOP 3: USA -->
+      <g filter="url(#glow2)">
+        <circle cx="145" cy="255" r="16" fill="#1a3a8e" stroke="#c8282a" stroke-width="2.5"/>
+        <text x="145" y="259" text-anchor="middle" font-size="13" fill="white">★</text>
+        <text x="145" y="279" text-anchor="middle" font-size="9" fill="#4a2800" font-family="Georgia" font-weight="bold">EE.UU.</text>
+        <text x="145" y="289" text-anchor="middle" font-size="7.5" fill="#7b4a1a" font-family="Georgia">③ NASA 🚀</text>
+      </g>
+
+      <!-- STOP 4: Spain -->
+      <g filter="url(#glow2)">
+        <circle cx="333" cy="175" r="16" fill="#c8282a" stroke="#ffd700" stroke-width="2.5"/>
+        <text x="333" y="179" text-anchor="middle" font-size="13" fill="#ffd700">♣</text>
+        <text x="333" y="199" text-anchor="middle" font-size="9" fill="#4a2800" font-family="Georgia" font-weight="bold">ESPAÑA</text>
+        <text x="333" y="209" text-anchor="middle" font-size="7.5" fill="#7b4a1a" font-family="Georgia">④ elBulli 🍽️</text>
+      </g>
+
+      <!-- STOP 5: Switzerland -->
+      <g filter="url(#glow2)">
+        <circle cx="370" cy="255" r="16" fill="#c8282a" stroke="white" stroke-width="2.5"/>
+        <rect x="363" y="252" width="14" height="6" rx="1" fill="white"/>
+        <rect x="367" y="246" width="6" height="18" rx="1" fill="white"/>
+        <text x="370" y="279" text-anchor="middle" font-size="9" fill="#4a2800" font-family="Georgia" font-weight="bold">SUIZA</text>
+        <text x="370" y="289" text-anchor="middle" font-size="7.5" fill="#7b4a1a" font-family="Georgia">⑤ Nestlé ☕</text>
+      </g>
+
+      <!-- Treasure chest -->
+      <g filter="url(#softglow2)" transform="translate(380,340)">
+        <circle cx="22" cy="28" r="36" fill="#ffd700" opacity="0.16"/>
+        <rect x="0" y="20" width="44" height="28" rx="3" fill="#6b3a0a" stroke="#4a2800" stroke-width="1.5"/>
+        <path d="M0,22 Q22,6 44,22" fill="#7b4a1a" stroke="#4a2800" stroke-width="1.5"/>
+        <rect x="0" y="30" width="44" height="4" fill="#c8963e" opacity="0.9"/>
+        <rect x="18" y="26" width="8" height="6" rx="1.5" fill="#c8963e" stroke="#7b4a1a" stroke-width="1"/>
+        <circle cx="22" cy="27" r="2" fill="#7b4a1a"/>
+        <circle cx="6"  cy="50" r="3.5" fill="#e8302a" opacity="0.9"/>
+        <circle cx="36" cy="52" r="3"   fill="#22c55e"  opacity="0.9"/>
+        <circle cx="16" cy="53" r="2.5" fill="#60a5fa"  opacity="0.9"/>
+        <circle cx="28" cy="51" r="3"   fill="#a855f7"  opacity="0.9"/>
+        <ellipse cx="-5" cy="47" rx="4" ry="2.5" fill="#ffd700" opacity="0.9"/>
+        <ellipse cx="48" cy="45" rx="4" ry="2.5" fill="#ffd700" opacity="0.9"/>
+        <ellipse cx="22" cy="56" rx="5" ry="2.5" fill="#ffd700" opacity="0.85"/>
+        <text x="22" y="80" text-anchor="middle" font-size="9.5" fill="#c8282a" font-weight="bold" font-family="Georgia">✦ EL TESORO ✦</text>
+      </g>
+      <!-- X mark -->
+      <g opacity="0.75">
+        <line x1="388" y1="324" x2="414" y2="350" stroke="#c8282a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="414" y1="324" x2="388" y2="350" stroke="#c8282a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="388" y1="324" x2="414" y2="350" stroke="#ffd700" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="414" y1="324" x2="388" y2="350" stroke="#ffd700" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Compass -->
+      <g transform="translate(68,385)">
+        <circle cx="0" cy="0" r="46" fill="rgba(200,150,62,0.12)" stroke="#7b4a1a" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="36" fill="rgba(200,150,62,0.08)" stroke="#7b4a1a" stroke-width="0.8"/>
+        <polygon points="0,-36 -7,-16 0,-22 7,-16" fill="#c8282a" stroke="#7b4a1a" stroke-width="0.8"/>
+        <polygon points="0,36 -7,16 0,22 7,16"   fill="#e8c97a" stroke="#7b4a1a" stroke-width="0.8"/>
+        <polygon points="36,0 16,-7 22,0 16,7"   fill="#e8c97a" stroke="#7b4a1a" stroke-width="0.8"/>
+        <polygon points="-36,0 -16,-7 -22,0 -16,7" fill="#e8c97a" stroke="#7b4a1a" stroke-width="0.8"/>
+        <g stroke="#7b4a1a" stroke-width="0.8" opacity="0.7">
+          <line x1="26" y1="-26" x2="21" y2="-21"/>
+          <line x1="26" y1="26"  x2="21" y2="21"/>
+          <line x1="-26" y1="26"  x2="-21" y2="21"/>
+          <line x1="-26" y1="-26" x2="-21" y2="-21"/>
+        </g>
+        <circle cx="0" cy="0" r="5" fill="#c8963e" stroke="#7b4a1a" stroke-width="1"/>
+        <text x="0"  y="-41" text-anchor="middle" font-size="11" fill="#c8282a" font-weight="bold" font-family="Georgia">N</text>
+        <text x="0"  y="51"  text-anchor="middle" font-size="10" fill="#7b4a1a" font-family="Georgia">S</text>
+        <text x="44" y="4"   text-anchor="middle" font-size="10" fill="#7b4a1a" font-family="Georgia">E</text>
+        <text x="-44" y="4"  text-anchor="middle" font-size="10" fill="#7b4a1a" font-family="Georgia">O</text>
+      </g>
+
+      <!-- Ship -->
+      <g transform="translate(240,290)" opacity="0.75">
+        <path d="M-18,8 Q0,16 18,8 L14,-2 L-14,-2 Z" fill="#6b3a0a" stroke="#4a2800" stroke-width="1"/>
+        <line x1="0" y1="-2" x2="0" y2="-22" stroke="#4a2800" stroke-width="1.5"/>
+        <path d="M0,-20 Q10,-12 0,-2" fill="#f5dfa0" stroke="#7b4a1a" stroke-width="0.8"/>
+        <path d="M0,-22 L7,-19 L0,-16" fill="#c8282a"/>
+      </g>
+
+      <!-- Sea monster -->
+      <g transform="translate(615,348)" opacity="0.5">
+        <path d="M0,0 Q8,-12 16,-4 Q20,4 12,10 Q4,16 -4,10 Q-10,4 0,0Z" fill="#2a6fa8"/>
+        <circle cx="5" cy="-2" r="2" fill="#1a4a7a"/>
+        <path d="M2,-8 Q5,-16 8,-8"   stroke="#2a6fa8" stroke-width="1.5" fill="none"/>
+        <path d="M8,-6 Q11,-13 14,-6" stroke="#2a6fa8" stroke-width="1.5" fill="none"/>
+        <text x="0" y="24" text-anchor="middle" font-size="7.5" fill="#1a4a7a" font-family="Georgia" font-style="italic">Hic sunt</text>
+        <text x="0" y="33" text-anchor="middle" font-size="7.5" fill="#1a4a7a" font-family="Georgia" font-style="italic">dracones</text>
+      </g>
+
+      <!-- Title banner -->
+      <g transform="translate(390,464)">
+        <path d="M-195,-14 L-210,-4 L-195,6 L195,6 L210,-4 L195,-14 Z" fill="#c8963e" stroke="#7b4a1a" stroke-width="1.5"/>
+        <text x="0" y="4" text-anchor="middle" font-size="12.5" fill="#4a2800" font-family="Georgia" font-weight="bold" letter-spacing="1.5">
+          🗺️  MAPA DEL TESORO DE LA INNOVACIÓN  🗺️
+        </text>
+      </g>
+
+      <!-- Top deco -->
+      <g opacity="0.5">
+        <line x1="22" y1="28" x2="758" y2="28" stroke="#7b4a1a" stroke-width="1"/>
+        <text x="390" y="24" text-anchor="middle" font-size="8" fill="#7b4a1a" font-family="Georgia" letter-spacing="3">✦  CREATIVIDAD · ESTRATEGIA · MÉTODO  ✦</text>
+      </g>
+
+      <!-- Legend -->
+      <g transform="translate(520,382)">
+        <rect x="-5" y="-12" width="146" height="100" rx="6" fill="rgba(200,150,62,0.13)" stroke="#7b4a1a" stroke-width="1.2"/>
+        <text x="66" y="2" text-anchor="middle" font-size="9" fill="#4a2800" font-family="Georgia" font-weight="bold" letter-spacing="1">LEYENDA</text>
+        <line x1="5" y1="7" x2="125" y2="7" stroke="#7b4a1a" stroke-width="0.8" opacity="0.6"/>
+        <g font-size="8.5" fill="#4a2800" font-family="Georgia">
+          <circle cx="14" cy="20" r="5" fill="#1a3a6e" stroke="#ffd700" stroke-width="1.5"/>
+          <text x="26" y="23">Parada del viaje</text>
+          <line x1="9" y1="36" x2="23" y2="36" stroke="#7b4a1a" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="26" y="39">Ruta del tesoro</text>
+          <line x1="9" y1="53" x2="23" y2="53" stroke="#c8282a" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="26" y="56">Pista final</text>
+          <rect x="9" y="62" width="10" height="8" rx="1.5" fill="#6b3a0a" stroke="#4a2800" stroke-width="1"/>
+          <text x="26" y="70">El tesoro</text>
+        </g>
+      </g>
+
+      <!-- Aged spots -->
+      <g opacity="0.1" fill="#7b4a1a">
+        <circle cx="550" cy="420" r="18"/>
+        <circle cx="80"  cy="460" r="10"/>
+        <circle cx="700" cy="480" r="14"/>
+        <circle cx="40"  cy="200" r="8"/>
+        <circle cx="740" cy="80"  r="12"/>
+        <circle cx="450" cy="30"  r="6"/>
+      </g>
+
+      <!-- Corner ornaments -->
+      <g stroke="#7b4a1a" stroke-width="1.2" fill="none" opacity="0.55">
+        <path d="M22,22 L50,22 M22,22 L22,50"/>   <path d="M26,26 L45,26 M26,26 L26,45"/>
+        <path d="M758,22 L730,22 M758,22 L758,50"/> <path d="M754,26 L735,26 M754,26 L754,45"/>
+        <path d="M22,498 L50,498 M22,498 L22,470"/> <path d="M26,494 L45,494 M26,494 L26,475"/>
+        <path d="M758,498 L730,498 M758,498 L758,470"/> <path d="M754,494 L735,494 M754,494 L754,475"/>
+      </g>
+    </svg>
+  </div>
+
+  <button class="start-btn" onclick="startGame()">⚓ ¡Zarpar en busca del Tesoro!</button>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  GAME SCREEN                                                 -->
+<!-- ============================================================ -->
+<div id="gameScreen" class="screen">
+  <div class="game-container">
+
+    <div class="header">
+      <h1 onclick="goIntro()" title="Ver mapa">🗺️ La Búsqueda del Tesoro</h1>
+      <p>de la Creatividad e Innovación</p>
     </div>
 
-    <!-- Progress -->
+    <!-- Mini parchment tracker (SVG, built by JS) -->
+    <div class="world-map" id="miniMapWrap"></div>
+
+    <!-- Progress bar -->
     <div class="progress-bar-wrap">
       <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
     </div>
@@ -445,7 +672,7 @@
       </div>
     </div>
 
-    <!-- Question Card -->
+    <!-- Question card -->
     <div class="card highlight" id="questionCard">
       <div class="location-badge" id="locationBadge">📍 Cargando...</div>
       <div class="clue-label">🔍 Pista del Tesoro</div>
@@ -454,7 +681,7 @@
       <div class="feedback" id="feedback"></div>
     </div>
 
-    <!-- Dice -->
+    <!-- Dice card -->
     <div class="card" id="diceCard" style="display:none;">
       <div class="clue-label">🎲 Lanza el dado para continuar</div>
       <div class="dice-section">
@@ -465,42 +692,52 @@
       </div>
     </div>
 
-    <!-- Next -->
     <button class="next-btn" id="nextBtn" onclick="nextQuestion()">✈️ ¡Viajar a la siguiente parada!</button>
 
   </div>
-
-  <!-- TREASURE SCREEN -->
-  <div class="treasure-screen" id="treasureScreen">
-    <div class="trophy">🏆</div>
-    <div class="treasure-title">¡Tesoro Encontrado!</div>
-    <div class="treasure-msg">
-      ¡Increíble explorador! Has viajado por el mundo, resolvido cada pista y finalmente has descubierto el gran secreto de la innovación.
-    </div>
-    <div class="treasure-idea">
-      💡 <strong>La Idea Principal del Tesoro:</strong><br><br>
-      La creatividad es la base indispensable de toda innovación. Sin creatividad no hay innovación. Las empresas que sobreviven y lideran el mercado son aquellas que cultivan un entorno abierto, usan métodos estructurados para generar ideas y saben anticiparse al cambio con estrategia y método.
-    </div>
-    <div id="finalScore" style="font-size:1.2rem; color:#ffd700; margin-bottom: 16px;"></div>
-    <button class="restart-btn" onclick="restartGame()">🗺️ Jugar de nuevo</button>
-  </div>
-
 </div>
 
+
+<!-- ============================================================ -->
+<!--  TREASURE SCREEN                                             -->
+<!-- ============================================================ -->
+<div id="treasureScreen" class="screen">
+  <div class="treasure-inner">
+    <span class="trophy">🏆</span>
+    <div class="treasure-title">¡Tesoro Encontrado!</div>
+    <div class="treasure-msg">
+      ¡Increíble explorador! Viajaste por el mundo, resolviste cada pista y descubriste el gran secreto de la innovación.
+    </div>
+    <div class="treasure-idea">
+      💡 <strong>La Idea Principal — El Gran Tesoro:</strong><br><br>
+      La creatividad es la base indispensable de toda innovación. Sin creatividad no hay innovación.
+      Las empresas que lideran el mercado cultivan entornos abiertos, usan métodos estructurados
+      para generar ideas y se anticipan al cambio con <em>creatividad, estrategia y método</em>.
+    </div>
+    <div id="finalScore" style="font-size:1.15rem; color:#ffd700; margin-bottom:16px;"></div>
+    <button class="restart-btn" onclick="restartGame()">🗺️ Jugar de nuevo</button>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--  SCRIPT                                                      -->
+<!-- ============================================================ -->
 <script>
+/* ---------- Data ---------- */
 const STOPS = [
-  { emoji: '🇸🇪', label: 'Suecia' },
-  { emoji: '🇯🇵', label: 'Japón' },
-  { emoji: '🇺🇸', label: 'EE.UU.' },
-  { emoji: '🇪🇸', label: 'España' },
-  { emoji: '🇨🇭', label: 'Suiza' },
-  { emoji: '🏆', label: 'Tesoro' }
+  { emoji:'🇸🇪', label:'Suecia'  },
+  { emoji:'🇯🇵', label:'Japón'   },
+  { emoji:'🇺🇸', label:'EE.UU.' },
+  { emoji:'🇪🇸', label:'España'  },
+  { emoji:'🇨🇭', label:'Suiza'   },
+  { emoji:'🏆',  label:'Tesoro'  }
 ];
 
 const QUESTIONS = [
   {
     location: '🇸🇪 Suecia — Bodega de Absolut',
-    clue: 'En tierras nórdicas, una empresa de vodka aprendió que innovar significa llevar algo nuevo al mercado. ¿Cuál es la definición de innovación que tiene más consenso según el artículo?',
+    clue: 'En tierras nórdicas, una empresa de vodka aprendió que innovar significa llevar algo nuevo al mercado. ¿Cuál es la definición de innovación que más consenso tiene según el artículo?',
     options: [
       'Inventar algo completamente nuevo en un laboratorio',
       'La introducción en el mercado de algo nuevo, para la empresa o para el mercado',
@@ -512,19 +749,14 @@ const QUESTIONS = [
   },
   {
     location: '🇯🇵 Japón — Oficina de Sony',
-    clue: 'Akio Morita observó que la gente quería llevar la música consigo. En un entorno VUCA (volátil, incierto, complejo y ambiguo), ¿qué porcentaje de innovaciones fracasan hoy en muchos sectores?',
-    options: [
-      'El 20%',
-      'El 50%',
-      'El 80%',
-      'El 95%'
-    ],
+    clue: 'Akio Morita observó que la gente quería llevar la música consigo y creó el Walkman. En un entorno VUCA, ¿qué porcentaje de innovaciones fracasan hoy en muchos sectores?',
+    options: ['El 20%','El 50%','El 80%','El 95%'],
     correct: 3,
     explanation: '¡Correcto! Tradicionalmente se calculaba un 80% de fracasos, pero hoy en muchos sectores la tasa de riesgo llega al 95%. Por eso es crucial generar muchas ideas y seleccionar las mejores.'
   },
   {
     location: '🇺🇸 EE.UU. — Laboratorio de la NASA',
-    clue: 'Un estudio sobre dos laboratorios externos de la NASA reveló algo sorprendente sobre los entornos creativos. ¿Qué tenía el laboratorio MÁS eficiente que el menos eficiente no tenía?',
+    clue: 'Un estudio sobre dos laboratorios externos de la NASA reveló algo sorprendente sobre los entornos creativos. ¿Qué tenía el laboratorio MÁS eficiente que el otro no tenía?',
     options: [
       'Más presupuesto y mejores computadoras',
       'Un jefe más estricto que controlaba los resultados',
@@ -532,11 +764,11 @@ const QUESTIONS = [
       'Cubículos individuales para mayor concentración'
     ],
     correct: 2,
-    explanation: '¡Brillante! El espacio abierto y compartido permitía que las ideas fluyeran entre investigadores. Incluso surgieron los "technological gatekeepers": personas que leían más y difundían ideas a los demás.'
+    explanation: '¡Brillante! El espacio abierto permitía que las ideas fluyeran entre investigadores. Incluso surgieron los "technological gatekeepers": personas que leían más y difundían ideas a los demás.'
   },
   {
     location: '🇪🇸 Barcelona — elBulli Taller',
-    clue: 'En el taller de Ferran Adrià se experimentaban más de 5,000 recetas para crear 40 platos. La creatividad se desarrolla en base a 3 principios. ¿Cuáles son?',
+    clue: 'En el taller de Ferran Adrià se experimentaban más de 5.000 recetas para crear 40 platos. La creatividad se desarrolla en base a 3 principios. ¿Cuáles son?',
     options: [
       'Talento, dinero y tecnología',
       'Conocimiento, motivación y entorno adecuado',
@@ -544,11 +776,11 @@ const QUESTIONS = [
       'Diseño, marketing e innovación'
     ],
     correct: 1,
-    explanation: '¡Perfecto! Los 3 principios de la creatividad son: Conocimiento (dominar la materia), Motivación (querer lograr algo) y Entorno adecuado (espacio que inspire y permita crear libremente).'
+    explanation: '¡Perfecto! Los 3 principios son: Conocimiento (dominar la materia), Motivación (querer lograrlo) y Entorno adecuado (espacio que inspire y permita la libre expresión).'
   },
   {
     location: '🇨🇭 Suiza — Sede de Nestlé',
-    clue: 'Nestlé no era líder en café en grano. Esa preocupación llevó a años de investigación y al nacimiento de Nespresso. Según el artículo, ¿qué tres claves permiten a las empresas enfrentar la innovación?',
+    clue: 'Nestlé no era líder en café en grano. Años de investigación llevaron al nacimiento de Nespresso. ¿Qué tres claves permiten a las empresas enfrentar la innovación?',
     options: [
       'Precio, distribución y publicidad',
       'Velocidad, tamaño y capital',
@@ -556,60 +788,114 @@ const QUESTIONS = [
       'Copiar a competidores, reducir costos y expandirse geográficamente'
     ],
     correct: 2,
-    explanation: '¡Excelente! Las tres claves son: anticiparse al entorno, tener una estrategia a largo plazo y un proceso estructurado para la innovación. En definitiva: creatividad, estrategia y método.'
+    explanation: '¡Excelente! Las tres claves son: anticiparse al entorno, estrategia a largo plazo y proceso estructurado para innovar. En definitiva: creatividad, estrategia y método.'
   }
 ];
 
-let currentQ = 0;
-let score = 0;
-let lives = 3;
-let answered = false;
-let diceRolled = false;
-let diceValue = 0;
+/* ---------- State ---------- */
+let currentQ = 0, score = 0, lives = 3;
+let answered = false, diceRolled = false, diceValue = 0;
 
-function buildMap() {
-  const row = document.getElementById('pathRow');
-  row.innerHTML = '';
-  STOPS.forEach((stop, i) => {
-    if (i > 0) {
-      const line = document.createElement('div');
-      line.className = 'path-line' + (i <= currentQ ? ' done' : '');
-      line.id = 'line' + i;
-      row.appendChild(line);
-    }
-    const s = document.createElement('div');
-    s.className = 'stop';
-    let dotClass = 'stop-dot locked';
-    if (i === STOPS.length - 1) dotClass = 'stop-dot treasure' + (currentQ >= QUESTIONS.length ? '' : ' locked');
-    else if (i < currentQ) dotClass = 'stop-dot visited';
-    else if (i === currentQ) dotClass = 'stop-dot current';
-    s.innerHTML = `<div class="${dotClass}">${stop.emoji}</div><div class="stop-label">${stop.label}</div>`;
-    row.appendChild(s);
+/* ---------- Screen helpers ---------- */
+function show(id) {
+  ['introScreen','gameScreen','treasureScreen'].forEach(s => {
+    const el = document.getElementById(s);
+    el.classList.remove('active');
+    el.style.display = 'none';
   });
+  const target = document.getElementById(id);
+  target.style.display = (id === 'introScreen') ? 'flex' : 'block';
+  target.classList.add('active');
 }
 
+function startGame() {
+  show('gameScreen');
+  loadQuestion();
+}
+function goIntro() { show('introScreen'); }
+
+/* ---------- Mini parchment SVG map ---------- */
+function buildMiniMap() {
+  const stops = STOPS;
+  const W = 660, H = 110;
+  const slotW = W / (stops.length - 1);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%"  stop-color="#e8c97a"/>
+        <stop offset="100%" stop-color="#c8963e"/>
+      </linearGradient>
+      <radialGradient id="mb" cx="50%" cy="50%" r="70%">
+        <stop offset="55%" stop-color="transparent"/>
+        <stop offset="100%" stop-color="rgba(80,30,0,0.4)"/>
+      </radialGradient>
+    </defs>
+    <rect width="${W}" height="${H}" rx="10" fill="url(#mg)"/>
+    <rect width="${W}" height="${H}" rx="10" fill="url(#mb)"/>
+    <rect x="4" y="4" width="${W-8}" height="${H-8}" rx="8" fill="none" stroke="#7b4a1a" stroke-width="1.2" opacity="0.4" stroke-dasharray="5,4"/>`;
+
+  // lines
+  stops.forEach((_, i) => {
+    if (i === 0) return;
+    const x1 = (i-1)*slotW + 30, x2 = i*slotW + 30;
+    const done = i <= currentQ;
+    svg += `<line x1="${x1}" y1="52" x2="${x2}" y2="52"
+      stroke="${done ? '#c8282a' : '#7b4a1a'}"
+      stroke-width="${done ? 2.5 : 1.5}"
+      stroke-dasharray="${done ? '5,4' : '4,5'}"
+      opacity="${done ? 0.9 : 0.4}"/>`;
+  });
+
+  // dots
+  stops.forEach((s, i) => {
+    const x = i * slotW + 30;
+    let fill = '#4a3010', stroke = '#7b4a1a', textFill = '#7b4a1a';
+    if (i < currentQ)              { fill='#ffd700'; stroke='#b8860b'; textFill='#4a2800'; }
+    else if (i === currentQ)       { fill='#ff6b35'; stroke='#c84010'; textFill='#4a2800'; }
+    else if (i === stops.length-1) { fill='linear-gradient(135deg,#ffd700,#ff8c00)'; stroke='#b8860b'; }
+
+    const isLast = i === stops.length - 1;
+    const r = isLast ? 20 : 16;
+    svg += `<circle cx="${x}" cy="52" r="${r}" fill="${isLast ? '#ffd700' : fill}" stroke="${stroke}" stroke-width="2"/>`;
+    svg += `<text x="${x}" y="56" text-anchor="middle" font-size="${isLast?'16':'13'}" font-family="Georgia">${s.emoji}</text>`;
+    svg += `<text x="${x}" y="${52+r+14}" text-anchor="middle" font-size="8" fill="${textFill}" font-family="Georgia">${s.label}</text>`;
+
+    // pulse ring for current
+    if (i === currentQ && i < stops.length-1) {
+      svg += `<circle cx="${x}" cy="52" r="${r+5}" fill="none" stroke="#ff6b35" stroke-width="1.5" opacity="0.5">
+        <animate attributeName="r" values="${r+3};${r+10};${r+3}" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0;0.6" dur="1.5s" repeatCount="indefinite"/>
+      </circle>`;
+    }
+  });
+
+  svg += `</svg>`;
+  document.getElementById('miniMapWrap').innerHTML = svg;
+}
+
+/* ---------- Stats ---------- */
 function updateStats() {
-  document.getElementById('statStep').textContent = (currentQ + 1) + '/' + QUESTIONS.length;
+  document.getElementById('statStep').textContent  = (currentQ+1)+'/'+QUESTIONS.length;
   document.getElementById('statScore').textContent = score;
-  const heartsArr = ['','❤️','❤️❤️','❤️❤️❤️'];
-  document.getElementById('statLives').textContent = heartsArr[Math.max(0, lives)] || '💀';
-  const pct = (currentQ / QUESTIONS.length) * 100;
-  document.getElementById('progressBar').style.width = pct + '%';
+  const h = ['','❤️','❤️❤️','❤️❤️❤️'];
+  document.getElementById('statLives').textContent = h[Math.max(0,lives)] || '💀';
+  document.getElementById('progressBar').style.width = (currentQ/QUESTIONS.length*100)+'%';
 }
 
+/* ---------- Load question ---------- */
 function loadQuestion() {
   if (currentQ >= QUESTIONS.length) { showTreasure(); return; }
-  answered = false;
-  diceRolled = false;
+  answered = false; diceRolled = false;
   const q = QUESTIONS[currentQ];
-  document.getElementById('locationBadge').textContent = '📍 ' + q.location;
+  document.getElementById('locationBadge').textContent = '📍 '+q.location;
   document.getElementById('clueText').textContent = q.clue;
   const grid = document.getElementById('optionsGrid');
   grid.innerHTML = '';
-  q.options.forEach((opt, i) => {
+  q.options.forEach((opt,i) => {
     const btn = document.createElement('button');
     btn.className = 'opt-btn';
-    btn.textContent = ['A) ','B) ','C) ','D) '][i] + opt;
+    btn.textContent = ['A) ','B) ','C) ','D) '][i]+opt;
     btn.onclick = () => selectAnswer(i, btn);
     grid.appendChild(btn);
   });
@@ -618,117 +904,110 @@ function loadQuestion() {
   fb.className = 'feedback';
   document.getElementById('diceCard').style.display = 'none';
   document.getElementById('nextBtn').style.display = 'none';
-  buildMap();
+  buildMiniMap();
   updateStats();
+  window.scrollTo({top:0, behavior:'smooth'});
 }
 
+/* ---------- Answer ---------- */
 function selectAnswer(idx, btn) {
   if (answered) return;
   answered = true;
   const q = QUESTIONS[currentQ];
-  const allBtns = document.querySelectorAll('.opt-btn');
-  allBtns.forEach(b => b.style.pointerEvents = 'none');
+  document.querySelectorAll('.opt-btn').forEach(b => b.style.pointerEvents = 'none');
   const fb = document.getElementById('feedback');
+
   if (idx === q.correct) {
     btn.classList.add('correct');
-    const coins = 20;
-    score += coins;
+    score += 20;
     fb.className = 'feedback correct';
-    fb.innerHTML = '✅ <strong>¡Correcto! +' + coins + ' monedas 🪙</strong><br>' + q.explanation;
+    fb.innerHTML = '✅ <strong>¡Correcto! +20 monedas 🪙</strong><br>'+q.explanation;
     fb.style.display = 'block';
     document.getElementById('diceCard').style.display = 'block';
-    document.getElementById('diceInfo').innerHTML = '<p>¡Bien hecho! Lanza el dado para ver cuántos pasos avanzas. <strong>Cualquier resultado te lleva a la siguiente parada.</strong></p>';
+    document.getElementById('diceInfo').innerHTML = '<p>¡Bien hecho! Lanza el dado para avanzar. <strong>¡Cualquier número te lleva adelante!</strong></p>';
   } else {
     btn.classList.add('wrong');
-    allBtns[q.correct].classList.add('correct');
-    lives = Math.max(0, lives - 1);
+    document.querySelectorAll('.opt-btn')[q.correct].classList.add('correct');
+    lives = Math.max(0, lives-1);
     fb.className = 'feedback wrong';
-    fb.innerHTML = '❌ <strong>No es correcto.</strong><br>' + q.explanation;
+    fb.innerHTML = '❌ <strong>No es correcto.</strong><br>'+q.explanation;
     fb.style.display = 'block';
     updateStats();
     if (lives === 0) {
       setTimeout(() => {
-        fb.innerHTML += '<br><br>😔 <strong>Sin vidas. El tesoro se escapa...</strong>';
-        setTimeout(() => { restartGame(); }, 2500);
+        fb.innerHTML += '<br><br>😔 <strong>Sin vidas. ¡El tesoro escapa! Volvemos al inicio...</strong>';
+        setTimeout(restartGame, 2800);
       }, 400);
       return;
     }
     document.getElementById('diceCard').style.display = 'block';
-    document.getElementById('diceInfo').innerHTML = '<p>Perdiste una vida. Lanza el dado para continuar de todas formas.</p>';
+    document.getElementById('diceInfo').innerHTML = '<p>Perdiste una vida. Lanza el dado para continuar.</p>';
   }
 }
 
-const DICE_FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+/* ---------- Dice ---------- */
+const FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
 function rollDice() {
   if (diceRolled) return;
   const d = document.getElementById('dice');
   d.classList.add('rolling');
-  let count = 0;
-  const interval = setInterval(() => {
-    d.textContent = DICE_FACES[Math.floor(Math.random()*6)];
-    count++;
-    if (count > 10) {
-      clearInterval(interval);
+  let n = 0;
+  const iv = setInterval(() => {
+    d.textContent = FACES[Math.floor(Math.random()*6)];
+    if (++n > 12) {
+      clearInterval(iv);
       d.classList.remove('rolling');
       diceValue = Math.floor(Math.random()*6)+1;
-      d.textContent = DICE_FACES[diceValue-1];
+      d.textContent = FACES[diceValue-1];
       diceRolled = true;
       document.getElementById('diceInfo').innerHTML =
-        '<p>🎲 ¡Sacaste un <strong>' + diceValue + '</strong>! Avanzas ' + diceValue + ' casilla' + (diceValue>1?'s':'') + '. ¡Sigue el camino!</p>';
+        `<p>🎲 ¡Sacaste un <strong>${diceValue}</strong>! Avanzas ${diceValue} casilla${diceValue>1?'s':''}. ¡Sigue el camino!</p>`;
       document.getElementById('nextBtn').style.display = 'block';
     }
-  }, 60);
+  }, 55);
 }
 
+/* ---------- Next ---------- */
 function nextQuestion() {
   currentQ++;
   updateStats();
-  if (currentQ >= QUESTIONS.length) {
-    showTreasure();
-  } else {
-    loadQuestion();
-  }
-}
-
-function showTreasure() {
-  document.getElementById('mainGame').style.display = 'none';
-  const ts = document.getElementById('treasureScreen');
-  ts.style.display = 'block';
-  ts.classList.add('show');
-  document.getElementById('finalScore').textContent = '🪙 Monedas totales: ' + score + ' | ❤️ Vidas restantes: ' + lives;
-  spawnConfetti();
-}
-
-function spawnConfetti() {
-  const colors = ['#ffd700','#ff6b35','#22c55e','#60a5fa','#f472b6','#a78bfa'];
-  for (let i = 0; i < 60; i++) {
-    setTimeout(() => {
-      const el = document.createElement('div');
-      el.className = 'confetti-piece';
-      el.style.left = Math.random()*100 + 'vw';
-      el.style.background = colors[Math.floor(Math.random()*colors.length)];
-      el.style.animationDuration = (2 + Math.random()*2) + 's';
-      el.style.animationDelay = (Math.random()*0.5) + 's';
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 4000);
-    }, i * 40);
-  }
-}
-
-function restartGame() {
-  currentQ = 0;
-  score = 0;
-  lives = 3;
-  answered = false;
-  diceRolled = false;
-  document.getElementById('mainGame').style.display = 'block';
-  document.getElementById('treasureScreen').style.display = 'none';
-  document.getElementById('treasureScreen').classList.remove('show');
   loadQuestion();
 }
 
-// START
-loadQuestion();
+/* ---------- Treasure ---------- */
+function showTreasure() {
+  show('treasureScreen');
+  document.getElementById('finalScore').textContent =
+    '🪙 Monedas: '+score+' | ❤️ Vidas restantes: '+lives;
+  spawnConfetti();
+}
+
+/* ---------- Confetti ---------- */
+function spawnConfetti() {
+  const cols = ['#ffd700','#ff6b35','#22c55e','#60a5fa','#f472b6','#a78bfa'];
+  for (let i=0; i<70; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random()*100+'vw';
+      el.style.background = cols[Math.floor(Math.random()*cols.length)];
+      el.style.animationDuration = (2+Math.random()*2)+'s';
+      el.style.animationDelay = (Math.random()*0.6)+'s';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4500);
+    }, i*35);
+  }
+}
+
+/* ---------- Restart ---------- */
+function restartGame() {
+  currentQ = 0; score = 0; lives = 3;
+  answered = false; diceRolled = false;
+  show('introScreen');
+}
+
+/* ---------- INIT ---------- */
+show('introScreen');
 </script>
 </body>
 </html>
