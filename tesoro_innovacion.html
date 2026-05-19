@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🗺️ La Búsqueda del Tesoro de la Innovación</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: #1a0a2e;
+    color: #f0e6c8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 10%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 80%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 40%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 90%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 15%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 50%, #fff 0%, transparent 100%),
+      radial-gradient(2px 2px at 45% 75%, rgba(255,255,200,0.8) 0%, transparent 100%),
+      radial-gradient(2px 2px at 15% 45%, rgba(255,255,200,0.8) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .game-container {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 24px 0 16px;
+  }
+  .header h1 {
+    font-size: 2rem;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5);
+    letter-spacing: 1px;
+  }
+  .header p {
+    color: #c8b89a;
+    margin-top: 6px;
+    font-size: 0.95rem;
+  }
+
+  /* MAP / WORLD */
+  .world-map {
+    background: linear-gradient(135deg, #0d3b6e, #1a5c3e);
+    border: 3px solid #ffd700;
+    border-radius: 16px;
+    padding: 18px;
+    margin: 16px 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 130px;
+  }
+  .world-map::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80px 40px at 15% 50%, rgba(34,139,34,0.3) 0%, transparent 100%),
+      radial-gradient(ellipse 120px 50px at 50% 60%, rgba(34,139,34,0.25) 0%, transparent 100%),
+      radial-gradient(ellipse 90px 45px at 80% 40%, rgba(34,139,34,0.3) 0%, transparent 100%),
+      radial-gradient(ellipse 60px 30px at 35% 30%, rgba(34,139,34,0.2) 0%, transparent 100%);
+    border-radius: 13px;
+  }
+  .map-title {
+    font-size: 0.75rem;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .path-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 8px 0;
+    position: relative;
+  }
+  .stop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    position: relative;
+  }
+  .stop-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.4s;
+  }
+  .stop-dot.visited {
+    background: #ffd700;
+    border-color: #ffd700;
+    box-shadow: 0 0 12px rgba(255,215,0,0.7);
+  }
+  .stop-dot.current {
+    background: #ff6b35;
+    border-color: #ff6b35;
+    box-shadow: 0 0 18px rgba(255,107,53,0.8);
+    animation: pulse 1.2s infinite;
+  }
+  .stop-dot.locked {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.3);
+  }
+  .stop-dot.treasure {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border-color: #ffd700;
+    font-size: 1.4rem;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  .stop-label {
+    font-size: 0.6rem;
+    color: #c8b89a;
+    margin-top: 4px;
+    text-align: center;
+    max-width: 72px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .path-line {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,215,0,0.3);
+    min-width: 10px;
+    position: relative;
+    top: -10px;
+  }
+  .path-line.done {
+    background: rgba(255,215,0,0.8);
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    height: 10px;
+    margin: 4px 0 12px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    border-radius: 8px;
+    transition: width 0.5s ease;
+  }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-val {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffd700;
+  }
+  .stat-lbl {
+    font-size: 0.65rem;
+    color: #c8b89a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* CARD */
+  .card {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,215,0,0.4);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 14px;
+    transition: border-color 0.3s;
+  }
+  .card.highlight { border-color: #ffd700; }
+
+  .location-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,107,53,0.2);
+    border: 1px solid rgba(255,107,53,0.5);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    color: #ff9f75;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .clue-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffd700;
+    margin-bottom: 8px;
+  }
+  .clue-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #f0e6c8;
+    font-style: italic;
+  }
+
+  /* OPTIONS */
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .opt-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #f0e6c8;
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s;
+    font-family: 'Georgia', serif;
+    line-height: 1.4;
+  }
+  .opt-btn:hover { background: rgba(255,215,0,0.1); border-color: rgba(255,215,0,0.5); transform: translateX(4px); }
+  .opt-btn.correct { background: rgba(34,197,94,0.2); border-color: #22c55e; color: #86efac; }
+  .opt-btn.wrong { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #fca5a5; }
+
+  /* FEEDBACK */
+  .feedback {
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 14px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.correct { background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #86efac; }
+  .feedback.wrong { background: rgba(239,68,68,0.1); border: 1px solid #ef4444; color: #fca5a5; }
+
+  /* DICE */
+  .dice-section {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .dice {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #fff9e6, #ffd700);
+    border-radius: 12px;
+    border: 2.5px solid #b8860b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .dice:hover { transform: scale(1.08); }
+  .dice.rolling { animation: roll 0.5s ease; }
+  @keyframes roll {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.15); }
+    50% { transform: rotate(180deg) scale(1); }
+    75% { transform: rotate(270deg) scale(1.15); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  .dice-info {
+    flex: 1;
+  }
+  .dice-info p { font-size: 0.88rem; color: #c8b89a; line-height: 1.5; }
+  .dice-info strong { color: #ffd700; }
+
+  /* NEXT BTN */
+  .next-btn {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #1a0a2e;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(255,215,0,0.3);
+  }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,215,0,0.4); }
+
+  /* TREASURE SCREEN */
+  .treasure-screen {
+    display: none;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .treasure-screen.show { display: block; }
+  .trophy { font-size: 5rem; animation: bounce 1s infinite alternate; }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-14px); }
+  }
+  .treasure-title {
+    font-size: 1.8rem;
+    color: #ffd700;
+    margin: 16px 0 10px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.6);
+  }
+  .treasure-msg {
+    font-size: 1rem;
+    color: #f0e6c8;
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto 20px;
+  }
+  .treasure-idea {
+    background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,140,0,0.15));
+    border: 2px solid #ffd700;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #ffd700;
+    font-style: italic;
+  }
+  .restart-btn {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border: none;
+    border-radius: 12px;
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #1a0a2e;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    margin-top: 10px;
+    transition: transform 0.2s;
+  }
+  .restart-btn:hover { transform: scale(1.05); }
+
+  /* CONFETTI particles */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confetti-fall linear forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  .main-game { display: block; }
+</style>
+</head>
+<body>
+<div class="game-container">
+
+  <div class="header">
+    <h1>🗺️ La Búsqueda del Tesoro</h1>
+    <p>de la Creatividad e Innovación</p>
+  </div>
+
+  <!-- MAIN GAME -->
+  <div class="main-game" id="mainGame">
+
+    <!-- World Map -->
+    <div class="world-map">
+      <div class="map-title">🌍 Mapa del Mundo</div>
+      <div class="path-row" id="pathRow"></div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-val" id="statStep">1/5</div>
+        <div class="stat-lbl">Parada</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statScore">0</div>
+        <div class="stat-lbl">Monedas 🪙</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statLives">❤️❤️❤️</div>
+        <div class="stat-lbl">Vidas</div>
+      </div>
+    </div>
+
+    <!-- Question Card -->
+    <div class="card highlight" id="questionCard">
+      <div class="location-badge" id="locationBadge">📍 Cargando...</div>
+      <div class="clue-label">🔍 Pista del Tesoro</div>
+      <div class="clue-text" id="clueText">...</div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <!-- Dice -->
+    <div class="card" id="diceCard" style="display:none;">
+      <div class="clue-label">🎲 Lanza el dado para continuar</div>
+      <div class="dice-section">
+        <div class="dice" id="dice" onclick="rollDice()">🎲</div>
+        <div class="dice-info" id="diceInfo">
+          <p>¡Respuesta correcta! Lanza el dado para viajar a la siguiente parada.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Next -->
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">✈️ ¡Viajar a la siguiente parada!</button>
+
+  </div>
+
+  <!-- TREASURE SCREEN -->
+  <div class="treasure-screen" id="treasureScreen">
+    <div class="trophy">🏆</div>
+    <div class="treasure-title">¡Tesoro Encontrado!</div>
+    <div class="treasure-msg">
+      ¡Increíble explorador! Has viajado por el mundo, resolvido cada pista y finalmente has descubierto el gran secreto de la innovación.
+    </div>
+    <div class="treasure-idea">
+      💡 <strong>La Idea Principal del Tesoro:</strong><br><br>
+      La creatividad es la base indispensable de toda innovación. Sin creatividad no hay innovación. Las empresas que sobreviven y lideran el mercado son aquellas que cultivan un entorno abierto, usan métodos estructurados para generar ideas y saben anticiparse al cambio con estrategia y método.
+    </div>
+    <div id="finalScore" style="font-size:1.2rem; color:#ffd700; margin-bottom: 16px;"></div>
+    <button class="restart-btn" onclick="restartGame()">🗺️ Jugar de nuevo</button>
+  </div>
+
+</div>
+
+<script>
+const STOPS = [
+  { emoji: '🇸🇪', label: 'Suecia' },
+  { emoji: '🇯🇵', label: 'Japón' },
+  { emoji: '🇺🇸', label: 'EE.UU.' },
+  { emoji: '🇪🇸', label: 'España' },
+  { emoji: '🇨🇭', label: 'Suiza' },
+  { emoji: '🏆', label: 'Tesoro' }
+];
+
+const QUESTIONS = [
+  {
+    location: '🇸🇪 Suecia — Bodega de Absolut',
+    clue: 'En tierras nórdicas, una empresa de vodka aprendió que innovar significa llevar algo nuevo al mercado. ¿Cuál es la definición de innovación que tiene más consenso según el artículo?',
+    options: [
+      'Inventar algo completamente nuevo en un laboratorio',
+      'La introducción en el mercado de algo nuevo, para la empresa o para el mercado',
+      'Copiar lo que hacen otras empresas con mejoras mínimas',
+      'Registrar una patente y proteger la invención'
+    ],
+    correct: 1,
+    explanation: '¡Exacto! La innovación se distingue de la invención: necesita el mercado. Sin mercado, no existe innovación. Absolut Vodka lo demostró al conquistar EE.UU. con una estrategia proactiva.'
+  },
+  {
+    location: '🇯🇵 Japón — Oficina de Sony',
+    clue: 'Akio Morita observó que la gente quería llevar la música consigo. En un entorno VUCA (volátil, incierto, complejo y ambiguo), ¿qué porcentaje de innovaciones fracasan hoy en muchos sectores?',
+    options: [
+      'El 20%',
+      'El 50%',
+      'El 80%',
+      'El 95%'
+    ],
+    correct: 3,
+    explanation: '¡Correcto! Tradicionalmente se calculaba un 80% de fracasos, pero hoy en muchos sectores la tasa de riesgo llega al 95%. Por eso es crucial generar muchas ideas y seleccionar las mejores.'
+  },
+  {
+    location: '🇺🇸 EE.UU. — Laboratorio de la NASA',
+    clue: 'Un estudio sobre dos laboratorios externos de la NASA reveló algo sorprendente sobre los entornos creativos. ¿Qué tenía el laboratorio MÁS eficiente que el menos eficiente no tenía?',
+    options: [
+      'Más presupuesto y mejores computadoras',
+      'Un jefe más estricto que controlaba los resultados',
+      'Un espacio común con una cafetera que compartían los investigadores',
+      'Cubículos individuales para mayor concentración'
+    ],
+    correct: 2,
+    explanation: '¡Brillante! El espacio abierto y compartido permitía que las ideas fluyeran entre investigadores. Incluso surgieron los "technological gatekeepers": personas que leían más y difundían ideas a los demás.'
+  },
+  {
+    location: '🇪🇸 Barcelona — elBulli Taller',
+    clue: 'En el taller de Ferran Adrià se experimentaban más de 5,000 recetas para crear 40 platos. La creatividad se desarrolla en base a 3 principios. ¿Cuáles son?',
+    options: [
+      'Talento, dinero y tecnología',
+      'Conocimiento, motivación y entorno adecuado',
+      'Competencia, liderazgo e inversión',
+      'Diseño, marketing e innovación'
+    ],
+    correct: 1,
+    explanation: '¡Perfecto! Los 3 principios de la creatividad son: Conocimiento (dominar la materia), Motivación (querer lograr algo) y Entorno adecuado (espacio que inspire y permita crear libremente).'
+  },
+  {
+    location: '🇨🇭 Suiza — Sede de Nestlé',
+    clue: 'Nestlé no era líder en café en grano. Esa preocupación llevó a años de investigación y al nacimiento de Nespresso. Según el artículo, ¿qué tres claves permiten a las empresas enfrentar la innovación?',
+    options: [
+      'Precio, distribución y publicidad',
+      'Velocidad, tamaño y capital',
+      'Anticiparse al entorno, estrategia a largo plazo y proceso estructurado para la innovación',
+      'Copiar a competidores, reducir costos y expandirse geográficamente'
+    ],
+    correct: 2,
+    explanation: '¡Excelente! Las tres claves son: anticiparse al entorno, tener una estrategia a largo plazo y un proceso estructurado para la innovación. En definitiva: creatividad, estrategia y método.'
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let lives = 3;
+let answered = false;
+let diceRolled = false;
+let diceValue = 0;
+
+function buildMap() {
+  const row = document.getElementById('pathRow');
+  row.innerHTML = '';
+  STOPS.forEach((stop, i) => {
+    if (i > 0) {
+      const line = document.createElement('div');
+      line.className = 'path-line' + (i <= currentQ ? ' done' : '');
+      line.id = 'line' + i;
+      row.appendChild(line);
+    }
+    const s = document.createElement('div');
+    s.className = 'stop';
+    let dotClass = 'stop-dot locked';
+    if (i === STOPS.length - 1) dotClass = 'stop-dot treasure' + (currentQ >= QUESTIONS.length ? '' : ' locked');
+    else if (i < currentQ) dotClass = 'stop-dot visited';
+    else if (i === currentQ) dotClass = 'stop-dot current';
+    s.innerHTML = `<div class="${dotClass}">${stop.emoji}</div><div class="stop-label">${stop.label}</div>`;
+    row.appendChild(s);
+  });
+}
+
+function updateStats() {
+  document.getElementById('statStep').textContent = (currentQ + 1) + '/' + QUESTIONS.length;
+  document.getElementById('statScore').textContent = score;
+  const heartsArr = ['','❤️','❤️❤️','❤️❤️❤️'];
+  document.getElementById('statLives').textContent = heartsArr[Math.max(0, lives)] || '💀';
+  const pct = (currentQ / QUESTIONS.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function loadQuestion() {
+  if (currentQ >= QUESTIONS.length) { showTreasure(); return; }
+  answered = false;
+  diceRolled = false;
+  const q = QUESTIONS[currentQ];
+  document.getElementById('locationBadge').textContent = '📍 ' + q.location;
+  document.getElementById('clueText').textContent = q.clue;
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = ['A) ','B) ','C) ','D) '][i] + opt;
+    btn.onclick = () => selectAnswer(i, btn);
+    grid.appendChild(btn);
+  });
+  const fb = document.getElementById('feedback');
+  fb.style.display = 'none';
+  fb.className = 'feedback';
+  document.getElementById('diceCard').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  buildMap();
+  updateStats();
+}
+
+function selectAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = QUESTIONS[currentQ];
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.style.pointerEvents = 'none');
+  const fb = document.getElementById('feedback');
+  if (idx === q.correct) {
+    btn.classList.add('correct');
+    const coins = 20;
+    score += coins;
+    fb.className = 'feedback correct';
+    fb.innerHTML = '✅ <strong>¡Correcto! +' + coins + ' monedas 🪙</strong><br>' + q.explanation;
+    fb.style.display = 'block';
+    document.getElementById('diceCard').style.display = 'block';
+    document.getElementById('diceInfo').innerHTML = '<p>¡Bien hecho! Lanza el dado para ver cuántos pasos avanzas. <strong>Cualquier resultado te lleva a la siguiente parada.</strong></p>';
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.correct].classList.add('correct');
+    lives = Math.max(0, lives - 1);
+    fb.className = 'feedback wrong';
+    fb.innerHTML = '❌ <strong>No es correcto.</strong><br>' + q.explanation;
+    fb.style.display = 'block';
+    updateStats();
+    if (lives === 0) {
+      setTimeout(() => {
+        fb.innerHTML += '<br><br>😔 <strong>Sin vidas. El tesoro se escapa...</strong>';
+        setTimeout(() => { restartGame(); }, 2500);
+      }, 400);
+      return;
+    }
+    document.getElementById('diceCard').style.display = 'block';
+    document.getElementById('diceInfo').innerHTML = '<p>Perdiste una vida. Lanza el dado para continuar de todas formas.</p>';
+  }
+}
+
+const DICE_FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+function rollDice() {
+  if (diceRolled) return;
+  const d = document.getElementById('dice');
+  d.classList.add('rolling');
+  let count = 0;
+  const interval = setInterval(() => {
+    d.textContent = DICE_FACES[Math.floor(Math.random()*6)];
+    count++;
+    if (count > 10) {
+      clearInterval(interval);
+      d.classList.remove('rolling');
+      diceValue = Math.floor(Math.random()*6)+1;
+      d.textContent = DICE_FACES[diceValue-1];
+      diceRolled = true;
+      document.getElementById('diceInfo').innerHTML =
+        '<p>🎲 ¡Sacaste un <strong>' + diceValue + '</strong>! Avanzas ' + diceValue + ' casilla' + (diceValue>1?'s':'') + '. ¡Sigue el camino!</p>';
+      document.getElementById('nextBtn').style.display = 'block';
+    }
+  }, 60);
+}
+
+function nextQuestion() {
+  currentQ++;
+  updateStats();
+  if (currentQ >= QUESTIONS.length) {
+    showTreasure();
+  } else {
+    loadQuestion();
+  }
+}
+
+function showTreasure() {
+  document.getElementById('mainGame').style.display = 'none';
+  const ts = document.getElementById('treasureScreen');
+  ts.style.display = 'block';
+  ts.classList.add('show');
+  document.getElementById('finalScore').textContent = '🪙 Monedas totales: ' + score + ' | ❤️ Vidas restantes: ' + lives;
+  spawnConfetti();
+}
+
+function spawnConfetti() {
+  const colors = ['#ffd700','#ff6b35','#22c55e','#60a5fa','#f472b6','#a78bfa'];
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.animationDuration = (2 + Math.random()*2) + 's';
+      el.style.animationDelay = (Math.random()*0.5) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }, i * 40);
+  }
+}
+
+function restartGame() {
+  currentQ = 0;
+  score = 0;
+  lives = 3;
+  answered = false;
+  diceRolled = false;
+  document.getElementById('mainGame').style.display = 'block';
+  document.getElementById('treasureScreen').style.display = 'none';
+  document.getElementById('treasureScreen').classList.remove('show');
+  loadQuestion();
+}
+
+// START
+loadQuestion();
+</script>
+</body>
+</html>
